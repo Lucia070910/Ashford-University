@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashford University | 애쉬포드 대학교</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --navy: #17283b;
+  --navy-light: #263c52;
+  --gold: #b69a68;
+  --cream: #f5f2eb;
+  --paper: #fffefa;
+  --text: #343a40;
+  --muted: #858585;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  height: 76px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(182,154,104,.4);
+}
+
+.logo {
+  font-family: 'Gowun Batang', serif;
+  font-size: 21px;
+  letter-spacing: 1px;
+  color: #e8d7b4;
+  font-weight: 700;
+}
+
+.logo small {
+  display: block;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #c5c9ce;
+  font-weight: 300;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  color: #e1e3e5;
+}
+
+nav a:hover { color: #d6bd8d; }
+
+.hero {
+  min-height: 560px;
+  background:
+    linear-gradient(90deg, rgba(13,27,42,.91), rgba(13,27,42,.48)),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85')
+    center 48% / cover;
+  display: flex;
+  align-items: center;
+  padding: 80px 12%;
+  color: white;
+}
+
+.hero-content { max-width: 680px; }
+
+.eyebrow {
+  color: #d1b77f;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Gowun Batang', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.35;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 14px;
+  color: #e0e3e6;
+  line-height: 2.1;
+  max-width: 530px;
+}
+
+.hero-line {
+  width: 55px;
+  height: 2px;
+  background: var(--gold);
+  margin: 30px 0;
+}
+
+.hero-button {
+  display: inline-block;
+  border: 1px solid #c5ad7c;
+  padding: 11px 27px;
+  font-size: 12px;
+  color: #e9d9b8;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.hero-button:hover {
+  background: var(--gold);
+  color: white;
+}
+
+section {
+  padding: 95px 10%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.section-heading h2 {
+  font-family: 'Gowun Batang', serif;
+  color: var(--navy);
+  font-size: 31px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.intro {
+  background: var(--paper);
+}
+
+.intro-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro-content h3 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 25px;
+}
+
+.intro-content p {
+  font-size: 13px;
+  line-height: 2.3;
+  color: #666;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #e5dfd3;
+  margin-top: 55px;
+  border: 1px solid #e5dfd3;
+}
+
+.value {
+  background: var(--paper);
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.value strong {
+  display: block;
+  color: var(--navy);
+  font-family: 'Gowun Batang', serif;
+  font-size: 17px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.value span {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.colleges {
+  background: #eeece5;
+}
+
+.college-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.college-card {
+  background: var(--paper);
+  border: 1px solid #e8e3d9;
+  transition: .25s;
+}
+
+.college-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(25,35,45,.07);
+}
+
+.college-title {
+  background: var(--navy);
+  color: white;
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.college-title h3 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.college-title span {
+  color: #c9b17f;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.college-body { padding: 23px 25px 25px; }
+
+.college-desc {
+  font-size: 11px;
+  color: #858585;
+  margin-bottom: 17px;
+  line-height: 1.9;
+}
+
+.major-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.major-list span {
+  background: #f2f0ea;
+  color: #4d5660;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.campus {
+  background: var(--paper);
+}
+
+.campus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.campus-card {
+  background: #f6f4ef;
+  overflow: hidden;
+}
+
+.campus-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s;
+}
+
+.campus-card:hover img { transform: scale(1.04); }
+
+.campus-info { padding: 20px; }
+
+.campus-info h3 {
+  font-family: 'Gowun Batang', serif;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.campus-info p {
+  font-size: 11px;
+  color: #777;
+  line-height: 1.9;
+}
+
+.life {
+  background: var(--navy);
+  color: white;
+}
+
+.life .section-heading h2 { color: white; }
+
+.life .section-heading p { color: #aeb7c0; }
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.life-item {
+  border-top: 1px solid rgba(182,154,104,.6);
+  padding-top: 22px;
+}
+
+.life-item .number {
+  font-family: 'Gowun Batang', serif;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.life-item h3 {
+  font-family: 'Gowun Batang', serif;
+  font-weight: 400;
+  font-size: 18px;
+  margin: 12px 0;
+}
+
+.life-item p {
+  font-size: 11px;
+  color: #b8c0c7;
+  line-height: 2;
+}
+
+.international {
+  background: #e9e5dc;
+  text-align: center;
+}
+
+.international h3 {
+  font-family: 'Gowun Batang', serif;
+  font-size: 25px;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.international p {
+  max-width: 700px;
+  margin: auto;
+  color: #737373;
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+footer {
+  background: #101d2a;
+  color: #aab0b6;
+  padding: 45px 10%;
+  text-align: center;
+  font-size: 10px;
+  line-height: 2.2;
+}
+
+footer .footer-logo {
+  font-family: 'Gowun Batang', serif;
+  font-size: 20px;
+  color: #d2bd91;
+  margin-bottom: 10px;
+}
+
+footer .copyright {
+  margin-top: 18px;
+  color: #707b85;
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  header { padding: 0 5%; height: 65px; }
+  .logo { font-size: 17px; }
+  nav { gap: 12px; font-size: 10px; }
+  nav a:nth-child(2), nav a:nth-child(3) { display: none; }
+  .hero { min-height: 470px; padding: 65px 8%; }
+  section { padding: 70px 7%; }
+  .college-grid { grid-template-columns: 1fr; }
+  .campus-grid { grid-template-columns: 1fr 1fr; }
+  .life-grid { grid-template-columns: 1fr; gap: 35px; }
+  .values { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .campus-grid { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">
+    ASHFORD UNIVERSITY
+    <small>EST. 1892 · MASSACHUSETTS</small>
+  </a>
+
+  <nav>
+    <a href="#about">학교 소개</a>
+    <a href="#colleges">단과대학</a>
+    <a href="#campus">캠퍼스</a>
+    <a href="#life">학생 생활</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">ASHFORD UNIVERSITY · MASSACHUSETTS</div>
+    <h1>Knowledge.<br>Character.<br>Possibility.</h1>
+    <div class="hero-line"></div>
+    <p>
+      지식으로 세상을 이해하고, 배움으로 가능성을 넓히다.<br>
+      전통과 혁신이 공존하는 곳, 애쉬포드 대학교입니다.
+    </p>
+    <a href="#about" class="hero-button">DISCOVER ASHFORD</a>
+  </div>
+</div>
+
+<section class="intro" id="about">
+  <div class="section-heading">
+    <span>ABOUT ASHFORD</span>
+    <h2>애쉬포드 대학교 소개</h2>
+    <p>A university where tradition meets the future.</p>
+  </div>
+
+  <div class="intro-content">
+    <h3>배움의 깊이, 가능성의 넓이</h3>
+    <p>
+      애쉬포드 대학교는 미국 매사추세츠주에 위치한 사립 종합대학교로,
+      오랜 역사와 학문적 전통을 바탕으로 다양한 분야의 인재를 양성하고 있다.
+      인문학과 자연과학의 기초를 중시하는 동시에 경영, 공학, 예술,
+      보건 및 국제관계 분야의 전문 교육을 제공한다.
+      <br><br>
+      학생 개개인의 학문적 관심과 자율성을 존중하며,
+      전공 간 교류와 융합 교육을 통해 폭넓은 사고와 실질적인 문제 해결 능력을
+      기르는 것을 교육의 중요한 가치로 삼는다.
+    </p>
+  </div>
+
+  <div class="values">
+    <div class="value">
+      <strong>학문적 탐구</strong>
+      <span>ACADEMIC EXCELLENCE</span>
+    </div>
+    <div class="value">
+      <strong>자율과 성장</strong>
+      <span>INDEPENDENCE & GROWTH</span>
+    </div>
+    <div class="value">
+      <strong>다양성과 교류</strong>
+      <span>DIVERSITY & COMMUNITY</span>
+    </div>
+  </div>
+</section>
+
+<section class="colleges" id="colleges">
+  <div class="section-heading">
+    <span>ACADEMIC PROGRAMS</span>
+    <h2>단과대학 및 학과</h2>
+    <p>총 7개 단과대학, 다양한 전공 프로그램</p>
+  </div>
+
+  <div class="college-grid">
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>문리과대학</h3>
+        <span>ARTS & SCIENCES</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">인문·사회·자연과학을 아우르며 기초학문과 비판적 사고를 탐구하는 단과대학.</p>
+        <div class="major-list">
+          <span>심리학</span><span>사회학</span><span>정치학</span>
+          <span>역사학</span><span>철학</span><span>영문학</span>
+          <span>생물학</span><span>화학</span><span>물리학</span><span>수학</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>경영대학</h3>
+        <span>SCHOOL OF BUSINESS</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">기업 운영과 시장, 금융 및 글로벌 비즈니스의 원리를 연구하는 단과대학.</p>
+        <div class="major-list">
+          <span>경영학</span><span>회계학</span><span>금융학</span>
+          <span>마케팅</span><span>경제학</span><span>국제경영학</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>공과대학</h3>
+        <span>SCHOOL OF ENGINEERING</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">과학과 기술을 바탕으로 현실의 문제를 해결하고 새로운 기술을 개발하는 단과대학.</p>
+        <div class="major-list">
+          <span>기계공학</span><span>전기전자공학</span>
+          <span>컴퓨터공학</span><span>화학공학</span><span>생명공학</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>예술대학</h3>
+        <span>SCHOOL OF ARTS</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">창작과 표현, 예술적 감각 및 다양한 매체를 활용한 작품 활동을 중심으로 운영된다.</p>
+        <div class="major-list">
+          <span>미술</span><span>디자인</span><span>음악</span>
+          <span>연극</span><span>영화영상</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>교육대학</h3>
+        <span>SCHOOL OF EDUCATION</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">교육 이론과 학습자 발달, 교수법 및 교육 현장을 연구하는 단과대학.</p>
+        <div class="major-list">
+          <span>교육학</span><span>유아교육</span><span>초등교육</span>
+          <span>교육심리학</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>보건과학대학</h3>
+        <span>HEALTH SCIENCES</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">인간의 건강과 질병 예방, 보건의료 및 건강관리 체계를 연구하는 단과대학.</p>
+        <div class="major-list">
+          <span>간호학</span><span>공중보건</span><span>보건행정</span>
+          <span>영양학</span><span>운동과학</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="college-card">
+      <div class="college-title">
+        <h3>국제관계대학</h3>
+        <span>INTERNATIONAL RELATIONS</span>
+      </div>
+      <div class="college-body">
+        <p class="college-desc">국가 간 관계와 국제사회의 정치·경제·사회적 현상을 탐구하는 단과대학.</p>
+        <div class="major-list">
+          <span>국제관계</span><span>국제정치</span><span>국제개발</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="campus" id="campus">
+  <div class="section-heading">
+    <span>CAMPUS LIFE</span>
+    <h2>캠퍼스 안내</h2>
+    <p>학업과 일상이 자연스럽게 이어지는 공간</p>
+  </div>
+
+  <div class="campus-grid">
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80" alt="도서관">
+      <div class="campus-info">
+        <h3>중앙 도서관</h3>
+        <p>다양한 학술 자료와 개인 열람실, 그룹 스터디룸을 갖춘 교내 주요 학습 공간.</p>
+      </div>
+    </article>
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="학생회관">
+      <div class="campus-info">
+        <h3>학생회관</h3>
+        <p>카페테리아와 카페, 학생 자치 공간 및 각종 편의시설이 모여 있는 교류의 중심지.</p>
+      </div>
+    </article>
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&w=800&q=80" alt="강의동">
+      <div class="campus-info">
+        <h3>강의 및 연구동</h3>
+        <p>단과대학별 강의실과 세미나실, 연구실 및 교수 연구 공간이 위치한다.</p>
+      </div>
+    </article>
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="캠퍼스 광장">
+      <div class="campus-info">
+        <h3>중앙 광장</h3>
+        <p>학생들의 만남과 야외 행사, 축제 및 계절별 캠퍼스 행사가 열리는 공간.</p>
+      </div>
+    </article>
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80" alt="체육시설">
+      <div class="campus-info">
+        <h3>체육관</h3>
+        <p>실내 운동시설과 수영장, 스포츠 동아리 및 다양한 체육 활동을 위한 공간.</p>
+      </div>
+    </article>
+
+    <article class="campus-card">
+      <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80" alt="기숙사">
+      <div class="campus-info">
+        <h3>교내 기숙사</h3>
+        <p>다양한 국적과 전공의 학생들이 함께 생활하며 교류하는 주거 공간.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="life" id="life">
+  <div class="section-heading">
+    <span>STUDENT EXPERIENCE</span>
+    <h2>애쉬포드의 학생 생활</h2>
+    <p>강의실 밖에서도 이어지는 배움과 교류</p>
+  </div>
+
+  <div class="life-grid">
+    <div class="life-item">
+      <div class="number">01</div>
+      <h3>학생 자치 및 동아리</h3>
+      <p>학과별 학생회와 전공 동아리, 스포츠팀, 문화 및 취미 모임 등 다양한 학생 단체가 운영된다.</p>
+    </div>
+
+    <div class="life-item">
+      <div class="number">02</div>
+      <h3>학술 교류</h3>
+      <p>전공별 세미나와 학술대회, 공동 연구 및 학과 간 프로젝트를 통해 학문적 교류를 이어간다.</p>
+    </div>
+
+    <div class="life-item">
+      <div class="number">03</div>
+      <h3>교내 행사</h3>
+      <p>신입생 환영 행사와 동아리 박람회, 스포츠 경기, 학교 축제 및 계절별 파티가 개최된다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="international">
+  <div class="section-heading">
+    <span>GLOBAL COMMUNITY</span>
+    <h2>국제학생 지원</h2>
+  </div>
+
+  <h3>다양한 배경이 하나의 캠퍼스에서 만나다.</h3>
+  <p>
+    애쉬포드 대학교는 여러 국가와 문화권 출신의 학생들이 함께 공부하고
+    생활하는 국제적인 학내 환경을 갖추고 있다.
+    국제학생 교류 프로그램과 학생 모임을 통해 새로운 관계를 형성하고,
+    서로 다른 문화와 관점을 이해할 기회를 제공한다.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">ASHFORD UNIVERSITY</div>
+  <p>Massachusetts, United States</p>
+  <p>Knowledge · Character · Possibility</p>
+  <div class="copyright">
+    © 2026 ASHFORD UNIVERSITY. ALL RIGHTS RESERVED.<br>
+    This is a fictional university created for a character setting.
+  </div>
+</footer>
+
+</body>
+</html>
